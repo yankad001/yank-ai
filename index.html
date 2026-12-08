@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b16">
+  <title>YANK AI — AI Video Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">Y</span><span>YANK <b>AI</b></span></a>
+    <div class="top-actions"><span class="status-dot"></span><span class="status-text">AI STUDIO</span><a class="help-link" href="#how-it-works">How it works</a></div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow"><span class="sparkle">✦</span> YOUR CREATIVE VIDEO STUDIO</div>
+      <h1>Ideas into <span>moving stories.</span></h1>
+      <p class="hero-copy">Describe a scene or upload a picture. YANK AI helps turn your imagination into a video.</p>
+    </section>
+
+    <section class="studio-grid">
+      <div class="panel creator-panel">
+        <div class="panel-heading">
+          <div><div class="step-label">CREATE SOMETHING</div><h2>Video generator</h2></div>
+          <span class="live-pill"><i></i> READY</span>
+        </div>
+
+        <div class="mode-switch" role="tablist" aria-label="Generation mode">
+          <button class="mode-btn active" type="button" data-mode="text" role="tab" aria-selected="true">✦ Text to video</button>
+          <button class="mode-btn" type="button" data-mode="image" role="tab" aria-selected="false">▧ Image to video</button>
+        </div>
+
+        <form id="generatorForm">
+          <label class="field-label" for="prompt">Describe your video</label>
+          <textarea id="prompt" maxlength="2000" placeholder="A cinematic view of a futuristic African city at sunset, glowing lights, a camera slowly moving forward..." required></textarea>
+          <div class="field-foot"><span>Be descriptive for better results</span><span id="charCount">0 / 2000</span></div>
+
+          <div id="imageField" class="image-field hidden">
+            <label class="field-label" for="imageInput">Upload your starting image</label>
+            <label class="upload-box" for="imageInput" id="uploadBox">
+              <span class="upload-icon">＋</span><strong>Choose an image</strong><small>JPG, PNG or WEBP · up to 10 MB</small>
+              <img id="imagePreview" alt="Selected image preview" class="image-preview hidden">
+            </label>
+            <input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+            <button id="removeImage" class="text-button hidden" type="button">Remove image</button>
+          </div>
+
+          <div class="options-grid">
+            <div class="option">
+              <label class="field-label" for="style">Visual style</label>
+              <select id="style">
+                <option value="cinematic">Cinematic</option>
+                <option value="realistic">Photorealistic</option>
+                <option value="anime">Anime</option>
+                <option value="3D animation">3D animation</option>
+                <option value="fantasy">Fantasy</option>
+                <option value="documentary">Documentary</option>
+              </select>
+            </div>
+            <div class="option">
+              <label class="field-label" for="ratio">Aspect ratio</label>
+              <select id="ratio">
+                <option value="16:9">Landscape · 16:9</option>
+                <option value="9:16">Portrait · 9:16</option>
+                <option value="1:1">Square · 1:1</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="options-grid image-options hidden" id="imageOptions">
+            <div class="option">
+              <label class="field-label" for="duration">Duration</label>
+              <select id="duration">
+                <option value="5">5 seconds</option>
+                <option value="8">8 seconds</option>
+                <option value="10">10 seconds</option>
+                <option value="15">15 seconds</option>
+              </select>
+            </div>
+            <div class="option">
+              <label class="field-label" for="resolution">Resolution</label>
+              <select id="resolution">
+                <option value="720p">720p</option>
+                <option value="1080p">1080p</option>
+              </select>
+            </div>
+          </div>
+
+          <p class="cost-note">AI generation may use paid credits from the video provider. Check its pricing before generating.</p>
+          <button class="generate-btn" id="generateBtn" type="submit"><span>✦</span> Generate video <span class="arrow">→</span></button>
+        </form>
+        <p class="fine-print">Only upload images you have permission to use. Do not upload private or sensitive images.</p>
+      </div>
+
+      <aside class="panel preview-panel">
+        <div class="preview-heading"><div><div class="step-label">YOUR CREATION</div><h2>Video preview</h2></div><span class="preview-icon">▣</span></div>
+        <div class="preview-stage" id="previewStage">
+          <div class="preview-placeholder" id="placeholder">
+            <div class="play-orb">▶</div>
+            <strong>Your video will appear here</strong>
+            <span>Write a prompt and select Generate</span>
+          </div>
+          <div id="loadingState" class="loading-state hidden">
+            <div class="loader"></div><strong>Creating your video</strong>
+            <span id="loadingMessage">Sending your idea to the AI model…</span>
+            <small>Generation can take a few minutes. Keep this page open.</small>
+          </div>
+          <video id="resultVideo" class="hidden" controls playsinline></video>
+        </div>
+        <div id="resultActions" class="result-actions hidden">
+          <span class="success-label">✓ Video ready</span>
+          <a id="downloadLink" class="download-btn" href="#" target="_blank" rel="noopener">Download video ↓</a>
+        </div>
+        <div id="errorBox" class="error-box hidden" role="alert"></div>
+        <div class="preview-tip"><span>✦</span><p><b>Creative tip</b><br>Describe the subject, setting, lighting and camera movement to guide your result.</p></div>
+      </aside>
+    </section>
+
+    <section class="how-section" id="how-it-works">
+      <div class="section-kicker">SIMPLE WORKFLOW</div><h2>Make something amazing in 3 steps.</h2>
+      <div class="steps">
+        <article><span>01</span><h3>Describe it</h3><p>Write the scene you want to bring to life, or choose an image to animate.</p></article>
+        <article><span>02</span><h3>Choose a style</h3><p>Set the visual direction and aspect ratio for your video.</p></article>
+        <article><span>03</span><h3>Generate & save</h3><p>Let the AI create your video, then preview and download the result.</p></article>
+      </div>
+    </section>
+  </main>
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">Y</span><span>YANK <b>AI</b></span></a><span>Made for imagination. Use AI responsibly.</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
